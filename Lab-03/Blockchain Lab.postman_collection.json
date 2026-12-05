@@ -7,212 +7,603 @@
   },
   "item": [
     {
-      "name": "Chain",
-      "event": [
+      "name": "Lab-03",
+      "item": [
         {
-          "listen": "test",
-          "script": {
-            "type": "text/javascript",
-            "exec": [
-              "pm.test(\"Status 200\", function () {\r\n    pm.response.to.have.status(200);\r\n});\r\n\r\npm.test(\"Długość zgodna z liczbą bloków\", function () {\r\n    const json = pm.response.json();\r\n    pm.expect(json.chain.length).to.eql(json.length);\r\n});"
-            ]
-          }
-        }
-      ],
-      "request": {
-        "method": "GET",
-        "header": [],
-        "url": {
-          "raw": "{{baseUrl}}/chain",
-          "host": [
-            "{{baseUrl}}"
-          ],
-          "path": [
-            "chain"
-          ]
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "New Transaction",
-      "event": [
-        {
-          "listen": "test",
-          "script": {
-            "type": "text/javascript",
-            "exec": [
-              "pm.test(\"Status 201\", function () {\r\n    pm.response.to.have.status(201);\r\n});\r\n\r\npm.test(\"Potwierdzenie dodania transakcji\", function () {\r\n    const json = pm.response.json();\r\n    pm.expect(json.message).to.include(\"Transakcja zostanie dodana do bloku\");\r\n});"
-            ]
-          }
-        }
-      ],
-      "request": {
-        "method": "POST",
-        "header": [],
-        "body": {
-          "mode": "raw",
-          "raw": "{\r\n    \"sender\": \"{{minerAddress}}\",\r\n    \"recipient\": \"Bob\",\r\n    \"amount\": 0.25\r\n}",
-          "options": {
-            "raw": {
-              "language": "json"
+          "name": "Chain",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", function () {\r\n    pm.response.to.have.status(200);\r\n});\r\n\r\npm.test(\"Długość zgodna z liczbą bloków\", function () {\r\n    const json = pm.response.json();\r\n    pm.expect(json.chain.length).to.eql(json.length);\r\n});"
+                ]
+              }
             }
-          }
-        },
-        "url": {
-          "raw": "{{baseUrl}}/transactions/new",
-          "host": [
-            "{{baseUrl}}"
           ],
-          "path": [
-            "transactions",
-            "new"
-          ]
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "Negative Tests",
-      "request": {
-        "method": "POST",
-        "header": [],
-        "body": {
-          "mode": "raw",
-          "raw": "{\r\n    \"sender\": \"{{minerAddress}}\",\r\n    \"recipient\": \"Bob\",\r\n    \"amount\": 0.1,\r\n    \"admin\": true\r\n}",
-          "options": {
-            "raw": {
-              "language": "json"
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/chain",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "chain"
+              ]
             }
-          }
+          },
+          "response": []
         },
-        "url": {
-          "raw": "{{baseUrl}}/transactions/new",
-          "host": [
-            "{{baseUrl}}"
+        {
+          "name": "New Transaction",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 201\", function () {\r\n    pm.response.to.have.status(201);\r\n});\r\n\r\npm.test(\"Potwierdzenie dodania transakcji\", function () {\r\n    const json = pm.response.json();\r\n    pm.expect(json.message).to.include(\"Transakcja zostanie dodana do bloku\");\r\n});"
+                ]
+              }
+            }
           ],
-          "path": [
-            "transactions",
-            "new"
-          ]
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"sender\": \"{{minerAddress}}\",\r\n    \"recipient\": \"Bob\",\r\n    \"amount\": 0.25\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/transactions/new",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "transactions",
+                "new"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Negative Tests",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"sender\": \"{{minerAddress}}\",\r\n    \"recipient\": \"Bob\",\r\n    \"amount\": 0.1,\r\n    \"admin\": true\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/transactions/new",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "transactions",
+                "new"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Mine",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", function () {\r\n    pm.response.to.have.status(200);\r\n});\r\n\r\npm.test(\"Skrót bloku spełnia warunek trudności\", function () {\r\n    const json = pm.response.json();\r\n    pm.expect(json.hash.startsWith(\"0000\")).to.be.true;\r\n});\r\n\r\npm.test(\"Pierwsza transakcja to nagroda (coinbase)\", function () {\r\n    const tx = pm.response.json().block.transactions[0];\r\n    pm.expect(tx.sender).to.eql(\"0\");\r\n});\r\n\r\nconst json = pm.response.json();\r\nconst lastHash = pm.environment.get(\"lastHash\");\r\n\r\nif (lastHash) {\r\n    pm.test(\"Poprawne powiązanie bloków\", function () {\r\n        pm.expect(json.block.previous_hash).to.eql(lastHash);\r\n    });\r\n}\r\n\r\npm.environment.set(\"lastHash\", json.hash);\r\npm.environment.set(\"minerAddress\", json.block.transactions[0].recipient);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/mine",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "mine"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Pending Transaction",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", function () {\r\n    pm.response.to.have.status(200);\r\n});\r\n\r\npm.test(\"Poprawna lista transakcji\", function () {\r\n    const json = pm.response.json();\r\n    pm.expect(json.transactions).to.be.an(\"array\");\r\n    pm.expect(json.count).to.eql(json.transactions.length);\r\n});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/transactions/pending",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "transactions",
+                "pending"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Block",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", function () {\r\n    pm.response.to.have.status(200);\r\n});\r\n\r\npm.test(\"Poprawny numer bloku\", function () {\r\n    const json = pm.response.json();\r\n    pm.expect(json.index).to.eql(2);\r\n});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/block/2",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "block",
+                "2"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Block Not Found",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 404\", function () {\r\n    pm.response.to.have.status(404);\r\n});\r\n\r\npm.test(\"Komunikat o braku bloku\", function () {\r\n    const json = pm.response.json();\r\n    pm.expect(json.error).to.eql(\"Blok nie istnieje\");\r\n});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/block/9999",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "block",
+                "9999"
+              ]
+            }
+          },
+          "response": []
         }
-      },
-      "response": []
+      ]
     },
     {
-      "name": "Mine",
-      "event": [
+      "name": "Lab-04",
+      "item": [
         {
-          "listen": "test",
-          "script": {
-            "type": "text/javascript",
-            "exec": [
-              "pm.test(\"Status 200\", function () {\r\n    pm.response.to.have.status(200);\r\n});\r\n\r\npm.test(\"Skrót bloku spełnia warunek trudności\", function () {\r\n    const json = pm.response.json();\r\n    pm.expect(json.hash.startsWith(\"0000\")).to.be.true;\r\n});\r\n\r\npm.test(\"Pierwsza transakcja to nagroda (coinbase)\", function () {\r\n    const tx = pm.response.json().block.transactions[0];\r\n    pm.expect(tx.sender).to.eql(\"0\");\r\n});\r\n\r\nconst json = pm.response.json();\r\nconst lastHash = pm.environment.get(\"lastHash\");\r\n\r\nif (lastHash) {\r\n    pm.test(\"Poprawne powiązanie bloków\", function () {\r\n        pm.expect(json.block.previous_hash).to.eql(lastHash);\r\n    });\r\n}\r\n\r\npm.environment.set(\"lastHash\", json.hash);\r\npm.environment.set(\"minerAddress\", json.block.transactions[0].recipient);"
-            ]
-          }
-        }
-      ],
-      "request": {
-        "method": "POST",
-        "header": [],
-        "url": {
-          "raw": "{{baseUrl}}/mine",
-          "host": [
-            "{{baseUrl}}"
-          ],
-          "path": [
-            "mine"
-          ]
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "Pending Transaction",
-      "event": [
+          "name": "Register Node 1",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"nodes\": [\r\n        \"http://127.0.0.1:5001\",\r\n        \"http://127.0.0.1:5002\"\r\n    ]\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{node1}}/nodes/register",
+              "host": [
+                "{{node1}}"
+              ],
+              "path": [
+                "nodes",
+                "register"
+              ]
+            }
+          },
+          "response": []
+        },
         {
-          "listen": "test",
-          "script": {
-            "type": "text/javascript",
-            "exec": [
-              "pm.test(\"Status 200\", function () {\r\n    pm.response.to.have.status(200);\r\n});\r\n\r\npm.test(\"Poprawna lista transakcji\", function () {\r\n    const json = pm.response.json();\r\n    pm.expect(json.transactions).to.be.an(\"array\");\r\n    pm.expect(json.count).to.eql(json.transactions.length);\r\n});"
-            ]
-          }
-        }
-      ],
-      "request": {
-        "method": "GET",
-        "header": [],
-        "url": {
-          "raw": "{{baseUrl}}/transactions/pending",
-          "host": [
-            "{{baseUrl}}"
-          ],
-          "path": [
-            "transactions",
-            "pending"
-          ]
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "Block",
-      "event": [
+          "name": "Register Node 2",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"nodes\": [\r\n        \"http://127.0.0.1:5000\",\r\n        \"http://127.0.0.1:5002\"\r\n    ]\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{node2}}/nodes/register",
+              "host": [
+                "{{node2}}"
+              ],
+              "path": [
+                "nodes",
+                "register"
+              ]
+            }
+          },
+          "response": []
+        },
         {
-          "listen": "test",
-          "script": {
-            "type": "text/javascript",
-            "exec": [
-              "pm.test(\"Status 200\", function () {\r\n    pm.response.to.have.status(200);\r\n});\r\n\r\npm.test(\"Poprawny numer bloku\", function () {\r\n    const json = pm.response.json();\r\n    pm.expect(json.index).to.eql(2);\r\n});"
-            ]
-          }
-        }
-      ],
-      "request": {
-        "method": "GET",
-        "header": [],
-        "url": {
-          "raw": "{{baseUrl}}/block/2",
-          "host": [
-            "{{baseUrl}}"
-          ],
-          "path": [
-            "block",
-            "2"
-          ]
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "Block Not Found",
-      "event": [
+          "name": "Register Node 3",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"nodes\": [\r\n        \"http://127.0.0.1:5000\",\r\n        \"http://127.0.0.1:5001\"\r\n    ]\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{node3}}/nodes/register",
+              "host": [
+                "{{node3}}"
+              ],
+              "path": [
+                "nodes",
+                "register"
+              ]
+            }
+          },
+          "response": []
+        },
         {
-          "listen": "test",
-          "script": {
-            "type": "text/javascript",
-            "exec": [
-              "pm.test(\"Status 404\", function () {\r\n    pm.response.to.have.status(404);\r\n});\r\n\r\npm.test(\"Komunikat o braku bloku\", function () {\r\n    const json = pm.response.json();\r\n    pm.expect(json.error).to.eql(\"Blok nie istnieje\");\r\n});"
-            ]
-          }
+          "name": "Chain Node 1",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{node1}}/chain",
+              "host": [
+                "{{node1}}"
+              ],
+              "path": [
+                "chain"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Chain Node 2",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{node2}}/chain",
+              "host": [
+                "{{node2}}"
+              ],
+              "path": [
+                "chain"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Chain Node 3",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{node3}}/chain",
+              "host": [
+                "{{node3}}"
+              ],
+              "path": [
+                "chain"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Mine Node 1",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{node1}}/mine",
+              "host": [
+                "{{node1}}"
+              ],
+              "path": [
+                "mine"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Mine Node 2",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{node2}}/mine",
+              "host": [
+                "{{node2}}"
+              ],
+              "path": [
+                "mine"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Mine Node 3",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{node3}}/mine",
+              "host": [
+                "{{node3}}"
+              ],
+              "path": [
+                "mine"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "New Transaction Node 1",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"sender\": \"1471524ec477422a9e4299460588330f\",\r\n    \"recipient\": \"Bob\",\r\n    \"amount\": 0.5\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{node1}}/transactions/new",
+              "host": [
+                "{{node1}}"
+              ],
+              "path": [
+                "transactions",
+                "new"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "New Transaction Node 2",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"sender\": \"e538d9624685407da690e3b39153bf35\",\r\n    \"recipient\": \"Carol\",\r\n    \"amount\": 0.4\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{node2}}/transactions/new",
+              "host": [
+                "{{node2}}"
+              ],
+              "path": [
+                "transactions",
+                "new"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "New Transaction Node 3",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"sender\": \"9c89373af98a420ca04c5a8a72c39f65\",\r\n    \"recipient\": \"David\",\r\n    \"amount\": 0.3\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{node3}}/transactions/new",
+              "host": [
+                "{{node3}}"
+              ],
+              "path": [
+                "transactions",
+                "new"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Resolve Node 1",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{node1}}/nodes/resolve",
+              "host": [
+                "{{node1}}"
+              ],
+              "path": [
+                "nodes",
+                "resolve"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Resolve Node 2",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{node2}}/nodes/resolve",
+              "host": [
+                "{{node2}}"
+              ],
+              "path": [
+                "nodes",
+                "resolve"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Resolve Node 3",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{node3}}/nodes/resolve",
+              "host": [
+                "{{node3}}"
+              ],
+              "path": [
+                "nodes",
+                "resolve"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Pending Node 1",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{node1}}/transactions/pending",
+              "host": [
+                "{{node1}}"
+              ],
+              "path": [
+                "transactions",
+                "pending"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Pending Node 3",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{node3}}/transactions/pending",
+              "host": [
+                "{{node3}}"
+              ],
+              "path": [
+                "transactions",
+                "pending"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Register Fake Node",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"nodes\": [\r\n        \"http://127.0.0.1:5003\"\r\n    ]\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{node1}}/nodes/register",
+              "host": [
+                "{{node1}}"
+              ],
+              "path": [
+                "nodes",
+                "register"
+              ]
+            }
+          },
+          "response": []
         }
-      ],
-      "request": {
-        "method": "GET",
-        "header": [],
-        "url": {
-          "raw": "{{baseUrl}}/block/9999",
-          "host": [
-            "{{baseUrl}}"
-          ],
-          "path": [
-            "block",
-            "9999"
-          ]
-        }
-      },
-      "response": []
+      ]
     }
   ]
 }
